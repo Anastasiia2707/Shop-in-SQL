@@ -1,0 +1,15 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free
+    container_name: sklep-oracle
+    ports:
+      - "1522:1521"
+    environment:
+      ORACLE_PASSWORD: ShopAdmin123
+      APP_USER: shop
+      APP_USER_PASSWORD: Shop123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+
+volumes:
+  oracle-data:
