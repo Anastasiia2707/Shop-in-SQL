@@ -76,14 +76,16 @@ Design notes:
    - Port: `1522`
    - Service name: `FREEPDB1`
    - User: `shop` / Password: `Shop123`
-6. Run the SQL scripts from the `sql/` folder in SQL Developer
-   (F5 - Run Script), starting with the script that creates the tables.
+6. Run the scripts in SQL Developer (F5 - Run Script), in this order:
+   - `sql/ddl.sql` - creates tables and constraints
+   - `sql/` - inserts sample data
 
 ## Project structure
 
 - `docker-compose.yml` - database configuration
 - `model/` - Data Modeler project and ERD diagram
-- `sql/` - SQL scripts (tables and constraints)
+- `sql/ddl.sql` - tables, keys and constraints
+- sql/ - sample data (categories, products, customers, 300 orders)
 
 ## Roadmap
 
@@ -91,7 +93,7 @@ Design notes:
 - [x] Business rules and data model
 - [x] ERD diagram in Data Modeler
 - [x] Tables and constraints (DDL)
-- [ ] Sample data
+- [x] Sample data
 - [ ] Sales reports (SQL queries)
 - [ ] Views, PL/SQL procedures and triggers
 - [ ] Indexes and query optimization
