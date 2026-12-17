@@ -84,8 +84,8 @@ Design notes:
 
 - `docker-compose.yml` - database configuration
 - `model/` - Data Modeler project and ERD diagram
-- `sql/01_ddl.sql` - tables, keys and constraints
-- `sql/02_data.sql` - sample data (categories, products, customers, 300 orders)
+- `sql/ddl.sql` - tables, keys and constraints
+- sql/ - sample data (categories, products, customers, 300 orders)
 
 ## Roadmap
 
