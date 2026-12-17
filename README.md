@@ -75,10 +75,10 @@ Design notes:
    - Host: `localhost`
    - Port: `1522`
    - Service name: `FREEPDB1`
-   - User: `sklep` / Password: `sklep123`
+   - User: `shop` / Password: `Shop123`
 6. Run the scripts in SQL Developer (F5 - Run Script), in this order:
-   - `sql/01_ddl.sql` - creates tables and constraints
-   - `sql/02_data.sql` - inserts sample data
+   - `sql/ddl.sql` - creates tables and constraints
+   - `sql/` - inserts sample data
 
 ## Project structure
 
