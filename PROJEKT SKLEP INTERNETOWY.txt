@@ -1,8 +1,0 @@
-PROJEKT SKLEP INTERNETOWY
-Dane:
--Klienci (id_klient, imię; nazwisko; PESEL; email; telefon; adres z ulicą, numer budynku; miasto)
--Produkty (id_product; id_kategoria; nazwa; SKU; description; price; ilość; is_active)
--Kategorie (id_kategory; nazwa; parent_category_id)
--Stan magazynowy (id_inventory; id_product; quantity; min_quantity, update_at)
--Zamówienia (id_order; id_klient; order_date; status; shipping_city; shipping_address; payment_method;)
--Pozycje zamówień (id_order_item; id_order; id_product; quantity; unit_price)
