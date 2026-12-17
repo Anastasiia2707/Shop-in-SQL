@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="CustomerToOrders" directorySegmentName="seg_0" id="E071CD4F-C704-D875-B25A-BB6D5EC6F766">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:16:56 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<sourcePk>441B8060-8FC4-5B64-EEDC-BC5FD130B0E2</sourcePk>
+<targetPk>C5CC8267-0903-1F57-AF2B-30CB67427BA6</targetPk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>086A890A-F664-2003-073B-C19938043EAB</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4E9672BB-E47F-480B-325C-AC29057AACEC</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

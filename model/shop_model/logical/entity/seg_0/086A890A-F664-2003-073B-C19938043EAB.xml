@@ -1,0 +1,176 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="086A890A-F664-2003-073B-C19938043EAB" name="Customers">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:37:16 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="Customer_id" id="786BB2CB-F3E1-BF3E-7F8B-0496E9523C60">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:37:26 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="First_name" id="2EEFFCB9-6BB7-4D13-3801-8BB1D842E61A">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:38:30 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>30 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Last_name" id="D99EFF02-7979-6219-04DE-E424DE5F0EE0">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:39:38 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40 CHAR</dataTypeSize>
+<ownDataTypeParameters>40 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Email" id="BA28AB5D-CD81-636C-F4A2-DF8EA8E7445C">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:39:57 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60 CHAR</dataTypeSize>
+<ownDataTypeParameters>60 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Phone" id="1A3B82F1-243F-97A8-81AE-C85740D1C4D0">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:40:20 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 CHAR</dataTypeSize>
+<ownDataTypeParameters>20 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Street" id="A5048A11-1B38-71AC-C4EC-93E314BB14DD">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:40:43 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60 CHAR</dataTypeSize>
+<ownDataTypeParameters>60 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Building_num" id="CF4FD459-0B78-B964-20A6-FFB47536AD67">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:41:00 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 CHAR</dataTypeSize>
+<ownDataTypeParameters>10 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Apartment_num" id="CEB13175-867D-1A2B-2CF2-9ADC45EC8E04">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:41:29 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 CHAR</dataTypeSize>
+<ownDataTypeParameters>10 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Postal_code" id="E3AD6430-AC50-6A08-4D2C-382E651BD738">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:41:51 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 CHAR</dataTypeSize>
+<ownDataTypeParameters>10 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="City" id="853CC0C1-063E-E979-B524-BEFC31085E0F">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:42:08 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="441B8060-8FC4-5B64-EEDC-BC5FD130B0E2" name="Customers PK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:37:32 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>786BB2CB-F3E1-BF3E-7F8B-0496E9523C60</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="96935E51-957A-C2A0-5DAC-7969D7755599" name="Customers_email_UK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:58:59 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<newElementsIDs>BA28AB5D-CD81-636C-F4A2-DF8EA8E7445C</newElementsIDs>
+<usedAttributes>
+<attributeRef>BA28AB5D-CD81-636C-F4A2-DF8EA8E7445C</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

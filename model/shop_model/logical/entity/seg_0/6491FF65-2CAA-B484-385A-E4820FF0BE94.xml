@@ -1,0 +1,85 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="6491FF65-2CAA-B484-385A-E4820FF0BE94" name="Categories">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:57:04 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="Category_id" id="A806CFCA-6A1F-D136-212E-768842B6FE06">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:57:14 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Name" id="5F1EF26A-BD82-46DE-EA90-3C05036BD7F2">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:57:37 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Category_id1" id="2EA57D6E-2BC6-FC37-A517-E562F6BF2A72">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:22:26 UTC</createdTime>
+<generatorID>2F9802BE-FC28-CD63-70A3-005C7F8D2AAA</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>A806CFCA-6A1F-D136-212E-768842B6FE06</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="041EA997-01C6-E935-F95A-FE1E98C59533" name="Categories PK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:57:24 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>A806CFCA-6A1F-D136-212E-768842B6FE06</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="409EF1EB-E3FD-6509-B99D-69ADEBE3BC9C" name="Categories_name_UK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 13:58:08 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<engineerTo>
+<item key="34D959C0-BE83-CC47-5C27-573544559229" value="true"/>
+</engineerTo>
+<newElementsIDs>5F1EF26A-BD82-46DE-EA90-3C05036BD7F2</newElementsIDs>
+<usedAttributes>
+<attributeRef>5F1EF26A-BD82-46DE-EA90-3C05036BD7F2</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

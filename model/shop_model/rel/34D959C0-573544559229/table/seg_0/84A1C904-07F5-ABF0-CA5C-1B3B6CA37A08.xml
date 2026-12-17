@@ -1,0 +1,87 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="84A1C904-07F5-ABF0-CA5C-1B3B6CA37A08" name="Categories">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>6491FF65-2CAA-B484-385A-E4820FF0BE94</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Category_id" id="2B79B549-F11D-BA69-68C6-272B0EDAEAFA">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>A806CFCA-6A1F-D136-212E-768842B6FE06</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Name" id="AABB596B-3C5C-0B0F-88E6-1C101F91248F">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>5F1EF26A-BD82-46DE-EA90-3C05036BD7F2</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50 CHAR</dataTypeSize>
+<ownDataTypeParameters>50 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Parent_category_id" id="2E1AC942-D255-E120-1E34-30D5254A0424">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>2EA57D6E-2BC6-FC37-A517-E562F6BF2A72</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4D9D6A44-2538-2070-CC32-4BAA5E915B04" referredColumn="2B79B549-F11D-BA69-68C6-272B0EDAEAFA"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="9CCFDFFB-3911-5491-0FB6-7E539D335308" name="Categories_PK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>041EA997-01C6-E935-F95A-FE1E98C59533</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2B79B549-F11D-BA69-68C6-272B0EDAEAFA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1C88FDAF-2973-2D5B-D424-51D038ED77FC" name="Categories_Name_UN">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>409EF1EB-E3FD-6509-B99D-69ADEBE3BC9C</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="AABB596B-3C5C-0B0F-88E6-1C101F91248F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="4A94BEAD-2BD8-52B2-5410-2F7E73F2E0EB" name="Categories_Categories_FK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>2F9802BE-FC28-CD63-70A3-005C7F8D2AAA</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2E1AC942-D255-E120-1E34-30D5254A0424"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

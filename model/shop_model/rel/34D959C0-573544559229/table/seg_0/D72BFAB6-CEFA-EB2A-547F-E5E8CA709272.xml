@@ -1,0 +1,113 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D72BFAB6-CEFA-EB2A-547F-E5E8CA709272" name="Order_items">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>3F55B53B-4F74-7901-FD88-C66937A552D6</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Order_item_id" id="1F3A3B42-C1DA-FBB0-4DE0-C9029BE26CC6">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>F27EA7F4-6024-E2E9-5F5C-3FE4997623F4</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Quantity" id="68188637-BF2D-69E1-395E-5CD9C4A40241">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>B16D1369-D068-5D39-5C24-4958AAA2DCC7</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Unit_price" id="8CEA872E-55CB-AB50-C274-2EFD9D2CD7B0">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>A94B7C97-D800-83AF-C418-2777422DA827</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,10,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="o.Order_id" id="12E13287-4BC2-776A-F681-371990CEF0DE">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>C5FB3A28-5EE6-385D-1985-E7D48AADB020</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="820EB8BC-CA27-D003-0E09-E225927093D2" referredColumn="34BFF662-7466-1E35-B9C8-77677B83F9FC"/>
+</associations>
+</Column>
+<Column name="p.Product_id" id="E24900E6-FF04-391D-F16E-B20E6FFF8A3A">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>621EE87F-CC99-3BA5-5B6C-118BDF539C8F</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="90094084-AC43-A24A-375D-A2BB8A2D7721" referredColumn="BBBA8251-B961-5499-1311-AA78AD506157"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="F18BD955-7851-1F50-9D87-C7F27B1299EB" name="Order_items_PK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>DE73EDF7-9478-DA6A-2B65-13E24E2416C9</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1F3A3B42-C1DA-FBB0-4DE0-C9029BE26CC6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="634D276D-EBA8-8CA2-B97C-A42FF9DC9CE4" name="Order_items_Orders_FK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>08779D0C-8A06-2F80-8416-EE6D0AD4B06E</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="12E13287-4BC2-776A-F681-371990CEF0DE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0BA4AFCB-79ED-76EF-0A6B-ADEC6348E104" name="Order_items_Products_FK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>1E5249B6-0C26-54E4-A524-2D62D60B1671</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E24900E6-FF04-391D-F16E-B20E6FFF8A3A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

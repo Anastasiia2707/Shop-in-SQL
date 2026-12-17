@@ -1,0 +1,107 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="3CCBAFB9-FD38-C677-E392-4660CE2F3A8C" name="Inventory">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>3DAE4292-72C7-F467-A0BC-F975DA2AEDEE</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Inventory_id" id="B1A61F4B-4B51-EE04-2072-A06AC9462255">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>ECE5735C-D055-BA5F-3BA1-C9576818F03F</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Quantity" id="07C7FDB4-682F-F6B1-7849-0E781E84E125">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>5D82F217-FB22-D4D8-8B7A-60D33A34DB79</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Min_quantity" id="8744B3FD-EFD5-0978-1CFD-88E3A74A9681">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>3C72DE5B-7C4D-4B36-399E-6C41C4DC636E</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Updated_at" id="2DC2F4C2-D027-CE13-2CDA-291D407D30A5">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>6492256B-47F2-9570-8BBD-86736EC1F67C</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="p.Product_id" id="7D4E890E-135F-A5BB-116E-4928775E91F1">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>5FA9A401-3957-D046-428F-0AAC66036578</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4BE7A487-8E97-BDD3-94FA-72EF31D8FA29" referredColumn="BBBA8251-B961-5499-1311-AA78AD506157"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D609CDB2-9771-E788-182C-AA138CC047B5" name="Inventory_PK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>9E37D2B8-0B59-03EB-6B55-F8F0D51B8005</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B1A61F4B-4B51-EE04-2072-A06AC9462255"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="96910C17-1354-F6AF-B437-B2BB8B2D2DC7" name="Inventory__IDX">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<ownerDesignName>shop_model</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<relationGeneratorID>25E5C4A4-FC68-9C6C-3011-0098FDC84E6E</relationGeneratorID>
+<indexColumnUsage>
+<colUsage columnID="7D4E890E-135F-A5BB-116E-4928775E91F1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="812FC0A6-07D1-72AC-9368-01747AB26FA5" name="Inventory_Products_FK">
+<createdBy>User</createdBy>
+<createdTime>2026-12-17 14:28:45 UTC</createdTime>
+<generatorID>25E5C4A4-FC68-9C6C-3011-0098FDC84E6E</generatorID>
+<ownerDesignName>shop_model</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7D4E890E-135F-A5BB-116E-4928775E91F1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
