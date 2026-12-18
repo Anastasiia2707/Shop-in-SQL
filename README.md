@@ -79,6 +79,8 @@ Design notes:
 6. Run the scripts in SQL Developer (F5 - Run Script), in this order:
    - `sql/ddl.sql` - creates tables and constraints
    - `sql/data.sql` - inserts sample data
+   - `sql/views.sql` - creates views
+   - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
 
 ## Project structure
 
