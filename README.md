@@ -81,6 +81,7 @@ Design notes:
    - `sql/data.sql` - inserts sample data
    - `sql/views.sql` - creates views
    - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
+   - `sql/indexes.sql` - creates indexes
 
 ## Project structure
 
@@ -90,6 +91,7 @@ Design notes:
 - `sql/data.sql` - sample data (categories, products, customers, 300 orders)
 - `sql/views.sql` - creates views
 - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
+- `sql/indexes.sql` - creates indexes
 
 ## Views
 
@@ -182,7 +184,7 @@ ORDER BY total_revenue DESC;
 - [x] Sample data
 - [x] Sales reports (SQL queries)
 - [x] Views, PL/SQL procedures and triggers
-- [ ] Indexes and query optimization
+- [x] Indexes and query optimization
 
 ## Possible improvements
 
