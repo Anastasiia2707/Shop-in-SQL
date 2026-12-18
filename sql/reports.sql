@@ -22,10 +22,10 @@ JOIN inventory i on p.product_id= i.product_id
 where i.quantity <i.min_quantity;
 
 --5
-SELECT c.first_name, c.last_name, o.order_id
+SELECT c.first_name, c.last_name 
 FROM customers c
 LEFT JOIN orders o on c.customer_id = o.customer_id
-WHERE order_id IS NULL;
+WHERE o.order_id IS NULL;
 
 --6
 SELECT p.name, oi.order_item_id
@@ -49,13 +49,13 @@ ORDER BY total_price DESC
 FETCH FIRST 3 ROWS ONLY;
 
 --9
-SELECT c.customer_id, c.first_name, c.last_name, SUM(oi.quantity * oi.unit_price) AS total_price, count (DISTINCT o.order_id) AS total_order
+SELECT c.customer_id, c.first_name, c.last_name, SUM(oi.quantity * oi.unit_price) AS total_spent, count (DISTINCT o.order_id) AS total_order
 FROM customers c 
 JOIN orders o on c.customer_id = o.customer_id 
 JOIN order_items oi on o.order_id = oi.order_id
 WHERE o.status <> 'CANCELLED'
 GROUP BY c.customer_id, c.first_name, c.last_name
-ORDER BY total_price DESC;
+ORDER BY total_spent DESC;
 
 --10
 SELECT c.name, SUM (oi.quantity * oi.unit_price) AS total_price
@@ -68,7 +68,7 @@ GROUP BY c.name
 ORDER BY total_price DESC;
 
 --11
-SELECT parent.name AS Main_category, SUM (oi.quantity * oi.unit_price) AS total_price
+SELECT parent.name AS Main_category, SUM (oi.quantity * oi.unit_price) AS total_revenue
 FROM categories c 
 JOIN categories parent on parent.category_id = c.parent_category_id
 JOIN products p on c.category_id = p.category_id
@@ -76,4 +76,4 @@ JOIN order_items oi on p.product_id = oi.product_id
 JOIN orders o on o.order_id = oi.order_id 
 WHERE o.status <> 'CANCELLED'
 GROUP BY Main_category
-ORDER BY total_price DESC;
+ORDER BY total_revenue DESC;
