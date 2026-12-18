@@ -25,4 +25,3 @@ WHERE o.status <> 'CANCELLED'
 GROUP BY c.name;
 
 SELECT * FROM v_sales_by_category ORDER BY total_price DESC;
-
