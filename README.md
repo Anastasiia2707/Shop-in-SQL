@@ -81,6 +81,7 @@ Design notes:
    - `sql/indexes.sql` - creates indexes
    - `sql/data.sql` - inserts sample data
    - `sql/views.sql` - creates views
+   - `sql/plsql.sql` - trigger updating stock date, procedure changing order status
    - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
 
 ## Project structure
@@ -91,6 +92,7 @@ Design notes:
 - `sql/indexes.sql` - creates indexes
 - `sql/data.sql` - sample data (categories, products, customers, 300 orders)
 - `sql/views.sql` - creates views
+- `sql/plsql.sql` - trigger updating stock date, procedure changing order status
 - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
 
 ## Views
@@ -107,6 +109,15 @@ Example:
 SELECT * FROM v_order_summary
 WHERE status <> 'CANCELLED'
 ORDER BY order_value DESC;
+```
+
+## PL/SQL
+
+- `trg_inventory_updated_at` - trigger that automatically sets `updated_at` when stock changes
+- `change_order_status` - procedure that changes the order status and raises an error if the order does not exist
+
+```sql
+EXEC change_order_status(12, 'SHIPPED');
 ```
 
 ## Example reports
@@ -185,6 +196,7 @@ ORDER BY total_revenue DESC;
 - [x] Sales reports (SQL queries)
 - [x] Views, PL/SQL procedures and triggers
 - [x] Indexes and query optimization
+- [x] PL/SQL
 
 ## Possible improvements
 
