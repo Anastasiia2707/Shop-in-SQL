@@ -156,3 +156,6 @@ SELECT 'inventory',   COUNT(*) FROM inventory   UNION ALL
 SELECT 'customers',   COUNT(*) FROM customers   UNION ALL
 SELECT 'orders',      COUNT(*) FROM orders      UNION ALL
 SELECT 'order_items', COUNT(*) FROM order_items;
+
+
+

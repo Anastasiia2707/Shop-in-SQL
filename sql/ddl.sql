@@ -1,101 +1,158 @@
-DROP TABLE IF EXISTS order_items;
-DROP TABLE IF EXISTS orders;
-DROP TABLE IF EXISTS inventory;
-DROP TABLE IF EXISTS products;
-DROP TABLE IF EXISTS categories;
-DROP TABLE IF EXISTS customers;
+INSERT INTO categories (name, parent_category_id) VALUES
+    ('Komputery', NULL),   -- 1
+    ('Telefony',  NULL),   -- 2
+    ('Audio',     NULL);   -- 3
+    
+    INSERT INTO categories (name, parent_category_id) VALUES
+    ('Laptopy',               1),   -- 4
+    ('Akcesoria komputerowe', 1),   -- 5
+    ('Smartfony',             2),   -- 6
+    ('Etui i ładowarki',      2),   -- 7
+    ('Słuchawki',             3),   -- 8
+    ('Głośniki',              3);   -- 9
+    
+    INSERT INTO products (category_id, sku, name, description, price, discount_percent, is_active) VALUES
+    (4, 'LAP-001', 'Lenovo IdeaPad Slim 5 14"', 'Laptop 16 GB RAM, SSD 512 GB',  3299.00,  0, TRUE),   -- 1
+    (4, 'LAP-002', 'ASUS Vivobook 15',          'Laptop 8 GB RAM, SSD 512 GB',   2499.00, 10, TRUE),   -- 2
+    (4, 'LAP-003', 'Apple MacBook Air 13" M3',  'Laptop 16 GB RAM, SSD 256 GB',  5499.00,  0, TRUE),   -- 3
+    (5, 'ACC-001', 'Logitech MX Master 3S',     'Mysz bezprzewodowa',             449.00,  0, TRUE),   -- 4
+    (5, 'ACC-002', 'Logitech K380',             'Klawiatura Bluetooth',           169.00,  0, TRUE),   -- 5
+    (5, 'ACC-003', 'Hub USB-C 7w1',             'HDMI, USB-A, czytnik kart',      189.00, 20, TRUE),   -- 6
+    (6, 'SMA-001', 'Samsung Galaxy A56',        'Smartfon 8/256 GB',             1799.00,  0, TRUE),   -- 7
+    (6, 'SMA-002', 'Apple iPhone 16 128 GB',    'Smartfon 128 GB',               4199.00,  0, TRUE),   -- 8
+    (6, 'SMA-003', 'Xiaomi Redmi Note 14',      'Smartfon 8/256 GB',              999.00, 10, TRUE),   -- 9
+    (7, 'ETU-001', 'Etui Spigen do iPhone 16',  'Etui ochronne',                   59.99,  0, TRUE),   -- 10
+    (7, 'LAD-001', 'Ładowarka USB-C 65W',       'Ładowarka GaN',                  129.00,  0, TRUE),   -- 11
+    (8, 'SLU-001', 'Sony WH-1000XM5',           'Słuchawki z ANC',               1399.00, 15, TRUE),   -- 12
+    (8, 'SLU-002', 'JBL Tune 520BT',            'Słuchawki Bluetooth',            199.00,  0, TRUE),   -- 13
+    (9, 'GLO-001', 'JBL Flip 6',                'Głośnik wodoodporny',            499.00,  0, TRUE),   -- 14
+    (9, 'GLO-002', 'Głośnik Bluetooth Mini',    'Mały głośnik przenośny',          89.00,  0, TRUE),   -- 15
+    (6, 'SMA-004', 'Samsung Galaxy A54',        'Model wycofany ze sprzedaży',   1299.00,  0, FALSE);  -- 16
+    
+ INSERT INTO inventory (product_id, quantity, min_quantity) VALUES
+    (1, 12, 3),
+    (2,  1, 3),
+    (3,  6, 3),
+    (4, 15, 5),
+    (5, 22, 5),
+    (6,  3, 10),
+    (7,  9, 3),
+    (8,  4, 3),
+    (9, 18, 5),
+    (10, 8, 20),
+    (11, 35, 20),
+    (12, 5, 3),
+    (13, 2, 5),
+    (14, 11, 5),
+    (15, 25, 10),
+    (16, 0, 0);
+    
+    
+    INSERT INTO customers (first_name, last_name, email, phone, street, building_num, apartment_num, postal_code, city) VALUES
+    ('Anna',      'Kowalska',    'anna.kowalska@example.com',   '+48 501 234 567', 'ul. Długa',          '15',  '4',  '31-147', 'Kraków'),     -- 1
+    ('Piotr',     'Nowak',       'piotr.nowak@example.com',     '+48 502 345 678', 'ul. Marszałkowska',  '102', '17', '00-017', 'Warszawa'),   -- 2
+    ('Katarzyna', 'Wiśniewska',  'k.wisniewska@example.com',    NULL,              'ul. Piotrkowska',    '58',  NULL, '90-105', 'Łódź'),       -- 3
+    ('Tomasz',    'Wójcik',      'tomasz.wojcik@example.com',   '+48 503 456 789', 'ul. Świdnicka',      '7A',  '2',  '50-066', 'Wrocław'),    -- 4
+    ('Magdalena', 'Kamińska',    'magda.kaminska@example.com',  '+48 504 567 890', 'ul. Półwiejska',     '21',  '10', '61-885', 'Poznań'),     -- 5
+    ('Michał',    'Lewandowski', 'm.lewandowski@example.com',   '+48 505 678 901', 'ul. Długi Targ',     '3',   NULL, '80-828', 'Gdańsk'),     -- 6
+    ('Agnieszka', 'Zielińska',   'agnieszka.z@example.com',     NULL,              'ul. Mariacka',       '12',  '5',  '40-014', 'Katowice'),   -- 7
+    ('Krzysztof', 'Szymański',   'k.szymanski@example.com',     '+48 506 789 012', 'ul. Lipowa',         '33',  '8',  '20-002', 'Lublin'),     -- 8
+    ('Joanna',    'Woźniak',     'joanna.wozniak@example.com',  '+48 507 890 123', 'ul. Lipowa',         '9',   NULL, '15-424', 'Białystok'),  -- 9
+    ('Paweł',     'Dąbrowski',   'pawel.dabrowski@example.com', '+48 508 901 234', 'ul. Gdańska',        '44',  '12', '85-005', 'Bydgoszcz');  -- 10
+    
+    -- Order 1: Anna Kowalska, 2026-01-12
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-01-12', 'DELIVERED', 'BLIK', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 1;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (1, 5, 1, 169.00),
+    (1, 9, 1, 899.10),
+    (1, 4, 1, 449.00);
 
-CREATE TABLE customers (
-Customer_id INTEGER GENERATED ALWAYS AS IDENTITY,
-First_name VARCHAR2(30 CHAR) NOT NULL,
-Last_name VARCHAR2(40 CHAR) NOT NULL,
-Email VARCHAR2(60 CHAR) NOT NULL,
-Phone VARCHAR2(20 CHAR),
-Street VARCHAR2(60 CHAR) NOT NULL,
-Building_num VARCHAR2(10 CHAR) NOT NULL,
-Apartment_num VARCHAR2(10 CHAR),
-Postal_code VARCHAR2(10 CHAR) NOT NULL, 
-City VARCHAR2(50 CHAR) NOT NULL,
-CONSTRAINT customers_pk PRIMARY KEY (Customer_id),
-CONSTRAINT customers_Email_un UNIQUE (Email),
-CONSTRAINT customers_Email_ck CHECK (Email LIKE '%_@_%._%')
-);
+-- Order 2: Magdalena Kamińska, 2026-02-10
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-02-10', 'DELIVERED', 'CARD', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 5;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (2, 9, 1, 899.10),
+    (2, 14, 1, 499.00),
+    (2, 8, 1, 4199.00);
 
-CREATE TABLE categories (
-    category_id         INTEGER GENERATED ALWAYS AS IDENTITY,
-    name                VARCHAR2(50 CHAR) NOT NULL,
-    parent_category_id  INTEGER,
-    CONSTRAINT categories_pk      PRIMARY KEY (category_id),
-    CONSTRAINT categories_name_un UNIQUE (name),
-    CONSTRAINT categories_parent_fk
-        FOREIGN KEY (parent_category_id) REFERENCES categories (category_id)
-);
+-- Order 3: Agnieszka Zielińska, 2026-03-11
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-03-11', 'DELIVERED', 'TRANSFER', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 7;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (3, 11, 1, 129.00),
+    (3, 3, 1, 5499.00),
+    (3, 4, 1, 449.00);
 
+-- Order 4: Anna Kowalska, 2026-04-09
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-04-09', 'DELIVERED', 'CASH_ON_DELIVERY', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 1;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (4, 12, 1, 1189.15),
+    (4, 1, 1, 3299.00),
+    (4, 11, 1, 129.00);
 
-CREATE TABLE products (
-    product_id        INTEGER GENERATED ALWAYS AS IDENTITY,
-    category_id       INTEGER            NOT NULL,
-    sku               VARCHAR2(20 CHAR)  NOT NULL,
-    name              VARCHAR2(50 CHAR) NOT NULL,
-    description       VARCHAR2(250 CHAR),
-    price             NUMBER(10,2)       NOT NULL,
-    discount_percent  INTEGER DEFAULT 0     NOT NULL,
-    is_active         BOOLEAN DEFAULT TRUE  NOT NULL,
-    CONSTRAINT products_pk          PRIMARY KEY (product_id),
-    CONSTRAINT products_sku_un      UNIQUE (sku),
-    CONSTRAINT products_price_ck    CHECK (price > 0),
-    CONSTRAINT products_discount_ck CHECK (discount_percent BETWEEN 0 AND 100),
-    CONSTRAINT products_categories_fk
-        FOREIGN KEY (category_id) REFERENCES categories (category_id)
-);
+-- Order 5: Tomasz Wójcik, 2026-05-08
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-05-08', 'CANCELLED', 'BLIK', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 4;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (5, 13, 1, 199.00),
+    (5, 10, 2, 59.99);
 
-CREATE TABLE inventory (
-    inventory_id  INTEGER GENERATED ALWAYS AS IDENTITY,
-    product_id    INTEGER                 NOT NULL,
-    quantity      INTEGER DEFAULT 0       NOT NULL,
-    min_quantity  INTEGER DEFAULT 5       NOT NULL,
-    updated_at    DATE    DEFAULT SYSDATE NOT NULL,
-    CONSTRAINT inventory_pk            PRIMARY KEY (inventory_id),
-    CONSTRAINT inventory_product_id_un UNIQUE (product_id),
-    CONSTRAINT inventory_quantity_ck   CHECK (quantity >= 0),
-    CONSTRAINT inventory_min_qty_ck    CHECK (min_quantity >= 0),
-    CONSTRAINT inventory_products_fk
-        FOREIGN KEY (product_id) REFERENCES products (product_id)
-);
+-- Order 6: Krzysztof Szymański, 2026-06-06
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-06-06', 'DELIVERED', 'CARD', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 8;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (6, 14, 1, 499.00);
 
-CREATE TABLE orders (
-    order_id                INTEGER GENERATED ALWAYS AS IDENTITY,
-    customer_id             INTEGER                         NOT NULL,
-    order_date              DATE              DEFAULT SYSDATE NOT NULL,
-    status                  VARCHAR2(20 CHAR) DEFAULT 'NEW'   NOT NULL,
-    payment_method          VARCHAR2(20 CHAR)               NOT NULL,
-    shipping_street         VARCHAR2(60 CHAR)              NOT NULL,
-    shipping_building_num   VARCHAR2(10 CHAR)               NOT NULL,
-    shipping_apartment_num  VARCHAR2(10 CHAR),
-    shipping_postal_code    VARCHAR2(10 CHAR)               NOT NULL,
-    shipping_city           VARCHAR2(50 CHAR)               NOT NULL,
-    CONSTRAINT orders_pk        PRIMARY KEY (order_id),
-    CONSTRAINT orders_status_ck CHECK (status IN
-        ('NEW', 'PAID', 'SHIPPED', 'DELIVERED', 'CANCELLED')),
-    CONSTRAINT orders_payment_ck CHECK (payment_method IN
-        ('CARD', 'BLIK', 'TRANSFER', 'CASH_ON_DELIVERY')),
-    CONSTRAINT orders_customers_fk
-        FOREIGN KEY (customer_id) REFERENCES customers (customer_id)
-);
+-- Order 7: Katarzyna Wiśniewska, 2026-07-05
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-07-05', 'DELIVERED', 'TRANSFER', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 3;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (7, 8, 1, 4199.00),
+    (7, 10, 2, 59.99);
 
-CREATE TABLE order_items (
-    order_item_id  INTEGER GENERATED ALWAYS AS IDENTITY,
-    order_id       INTEGER      NOT NULL,
-    product_id     INTEGER      NOT NULL,
-    quantity       INTEGER      NOT NULL,
-    unit_price     NUMBER(10,2) NOT NULL,
-    CONSTRAINT order_items_pk          PRIMARY KEY (order_item_id),
-    CONSTRAINT order_items_quantity_ck CHECK (quantity > 0),
-    CONSTRAINT order_items_price_ck    CHECK (unit_price > 0),
-    CONSTRAINT order_items_orders_fk
-        FOREIGN KEY (order_id) REFERENCES orders (order_id),
-    CONSTRAINT order_items_products_fk
-        FOREIGN KEY (product_id) REFERENCES products (product_id)
-);
+-- Order 8: Tomasz Wójcik, 2026-08-03
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-08-03', 'DELIVERED', 'CASH_ON_DELIVERY', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 4;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (8, 7, 1, 1799.00),
+    (8, 12, 1, 1189.15),
+    (8, 10, 2, 59.99);
 
-select table_name from user_tables order by table_name;
+-- Order 9: Piotr Nowak, 2026-09-01
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-09-01', 'DELIVERED', 'BLIK', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 2;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (9, 6, 1, 151.20),
+    (9, 2, 1, 2249.10);
+
+-- Order 10: Michał Lewandowski, 2026-09-30
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-09-30', 'DELIVERED', 'CARD', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 6;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (10, 8, 1, 4199.00),
+    (10, 4, 1, 449.00);
+
+-- Order 11: Michał Lewandowski, 2026-10-29
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-10-29', 'SHIPPED', 'TRANSFER', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 6;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (11, 11, 2, 129.00),
+    (11, 7, 1, 1799.00);
+
+-- Order 12: Piotr Nowak, 2026-11-27
+INSERT INTO orders (customer_id, order_date, status, payment_method, shipping_street, shipping_building_num, shipping_apartment_num, shipping_postal_code, shipping_city)
+SELECT customer_id, DATE '2026-11-27', 'NEW', 'CASH_ON_DELIVERY', street, building_num, apartment_num, postal_code, city FROM customers WHERE customer_id = 2;
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (12, 9, 1, 899.10),
+    (12, 7, 1, 1799.00),
+    (12, 10, 2, 59.99);
+COMMIT;
+
+SELECT 'categories'  AS table_name, COUNT(*) AS row_count FROM categories  UNION ALL
+SELECT 'products',    COUNT(*) FROM products    UNION ALL
+SELECT 'inventory',   COUNT(*) FROM inventory   UNION ALL
+SELECT 'customers',   COUNT(*) FROM customers   UNION ALL
+SELECT 'orders',      COUNT(*) FROM orders      UNION ALL
+SELECT 'order_items', COUNT(*) FROM order_items;
