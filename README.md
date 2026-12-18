@@ -86,7 +86,24 @@ Design notes:
 - `model/` - Data Modeler project and ERD diagram
 - `sql/ddl.sql` - tables, keys and constraints
 - `sql/data.sql` - sample data (categories, products, customers, 300 orders)
+- `sql/views.sql` - creates views
 - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
+
+## Views
+
+| View | Description |
+|---|---|
+| `v_order_summary` | One row per order: date, status, customer and order value |
+| `v_sales_by_category` | Revenue per category (cancelled orders excluded) |
+| `v_low_stock` | Products below their minimum stock level |
+
+Example:
+
+```sql
+SELECT * FROM v_order_summary
+WHERE status <> 'CANCELLED'
+ORDER BY order_value DESC;
+```
 
 ## Example reports
 
@@ -162,7 +179,7 @@ ORDER BY total_revenue DESC;
 - [x] Tables and constraints (DDL)
 - [x] Sample data
 - [x] Sales reports (SQL queries)
-- [ ] Views, PL/SQL procedures and triggers
+- [x] Views, PL/SQL procedures and triggers
 - [ ] Indexes and query optimization
 
 ## Possible improvements
