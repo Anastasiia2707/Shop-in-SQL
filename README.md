@@ -86,6 +86,73 @@ Design notes:
 - `model/` - Data Modeler project and ERD diagram
 - `sql/ddl.sql` - tables, keys and constraints
 - `sql/data.sql` - sample data (categories, products, customers, 300 orders)
+- `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
+
+## Example reports
+
+All 11 reports are in `sql/reports.sql`. Cancelled orders are excluded from revenue.
+
+### Customers who never placed an order (LEFT JOIN)
+
+```sql
+SELECT c.first_name, c.last_name
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;
+```
+
+| FIRST_NAME | LAST_NAME |
+|---|---|
+| Joanna | Woźniak |
+| Paweł | Dąbrowski |
+
+### Revenue and number of orders per customer (GROUP BY, 3 tables)
+
+```sql
+SELECT c.customer_id,
+       c.first_name,
+       c.last_name,
+       SUM(oi.quantity * oi.unit_price) AS total_spent,
+       COUNT(DISTINCT o.order_id)       AS total_orders
+FROM customers c
+JOIN orders o       ON c.customer_id = o.customer_id
+JOIN order_items oi ON o.order_id = oi.order_id
+WHERE o.status <> 'CANCELLED'
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY total_spent DESC;
+```
+
+| CUSTOMER_ID | FIRST_NAME | LAST_NAME | TOTAL_SPENT | TOTAL_ORDERS |
+|---|---|---|---|---|
+| 6 | Michał | Lewandowski | 6705.00 | 2 |
+| 1 | Anna | Kowalska | 6134.25 | 2 |
+| 7 | Agnieszka | Zielińska | 6077.00 | 1 |
+| 5 | Magdalena | Kamińska | 5597.10 | 1 |
+| 2 | Piotr | Nowak | 5218.38 | 2 |
+| 3 | Katarzyna | Wiśniewska | 4318.98 | 1 |
+| 4 | Tomasz | Wójcik | 3108.13 | 1 |
+| 8 | Krzysztof | Szymański | 499.00 | 1 |
+
+### Revenue by main category (self join on categories)
+
+```sql
+SELECT parent.name AS main_category,
+       SUM(oi.quantity * oi.unit_price) AS total_revenue
+FROM categories c
+JOIN categories parent ON parent.category_id = c.parent_category_id
+JOIN products p        ON c.category_id = p.category_id
+JOIN order_items oi    ON p.product_id = oi.product_id
+JOIN orders o          ON o.order_id = oi.order_id
+WHERE o.status <> 'CANCELLED'
+GROUP BY parent.name
+ORDER BY total_revenue DESC;
+```
+
+| MAIN_CATEGORY | TOTAL_REVENUE |
+|---|---|
+| Telefony | 21567.24 |
+| Komputery | 12714.30 |
+| Audio | 3376.30 |
 
 ## Roadmap
 
@@ -94,7 +161,7 @@ Design notes:
 - [x] ERD diagram in Data Modeler
 - [x] Tables and constraints (DDL)
 - [x] Sample data
-- [ ] Sales reports (SQL queries)
+- [x] Sales reports (SQL queries)
 - [ ] Views, PL/SQL procedures and triggers
 - [ ] Indexes and query optimization
 
