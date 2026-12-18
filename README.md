@@ -78,20 +78,20 @@ Design notes:
    - User: `shop` / Password: `Shop123`
 6. Run the scripts in SQL Developer (F5 - Run Script), in this order:
    - `sql/ddl.sql` - creates tables and constraints
+   - `sql/indexes.sql` - creates indexes
    - `sql/data.sql` - inserts sample data
    - `sql/views.sql` - creates views
    - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
-   - `sql/indexes.sql` - creates indexes
 
 ## Project structure
 
 - `docker-compose.yml` - database configuration
 - `model/` - Data Modeler project and ERD diagram
 - `sql/ddl.sql` - tables, keys and constraints
+- `sql/indexes.sql` - creates indexes
 - `sql/data.sql` - sample data (categories, products, customers, 300 orders)
 - `sql/views.sql` - creates views
 - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
-- `sql/indexes.sql` - creates indexes
 
 ## Views
 
