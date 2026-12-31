@@ -90,7 +90,7 @@ Design notes:
 - `model/` - Data Modeler project and ERD diagram
 - `sql/ddl.sql` - tables, keys and constraints
 - `sql/indexes.sql` - creates indexes
-- `sql/data.sql` - sample data (categories, products, customers, 300 orders)
+- `sql/data.sql` - sample data (categories, products, customers, 12 orders)
 - `sql/views.sql` - creates views
 - `sql/plsql.sql` - trigger updating stock date, procedure changing order status
 - `sql/reports.sql` - sales and inventory reports (run queries one by one with Ctrl+Enter)
