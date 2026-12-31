@@ -43,7 +43,7 @@ WHERE o.status <>'CANCELLED';
 SELECT o.order_id, SUM (oi.quantity * oi.unit_price) AS total_price
 FROM orders o 
 JOIN order_items oi on o.order_id = oi.order_id 
-WHERE o.status <> 'Cancelled'
+WHERE o.status <> 'CANCELLED'
 GROUP BY o.order_id
 ORDER BY total_price DESC 
 FETCH FIRST 3 ROWS ONLY;
